@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharmistha Palui | CX Strategy & Operations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Outfit:wght@700;800&family=Shantell+Sans:ital,wght@1,800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gray: #D3D3D3;
+            --text-black: #000000;
+            --accent-wine: #722F37;
+            --accent-white: #ffffff;
+            --muted-black: rgba(0, 0, 0, 0.65);
+            --border-black: #000000;
+            --tag-completed: #059669;
+            --tag-ongoing: #d97706;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-black);
+            line-height: 1.4;
+            padding: 80px 40px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 60px;
+            border-bottom: 5px solid var(--text-black);
+            padding-bottom: 20px;
+        }
+
+        .title-block h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 85px;
+            font-weight: 800;
+            line-height: 0.8;
+            text-transform: uppercase;
+            letter-spacing: -4px;
+        }
+
+        .meta-block {
+            text-align: right;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+
+        .summary-box {
+            margin-bottom: 60px;
+            max-width: 850px;
+        }
+
+        .summary-box p {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .summary-box .emphasis {
+            color: var(--accent-wine);
+            font-family: 'Shantell Sans', cursive;
+            font-style: italic;
+            font-weight: 800;
+            font-size: 36px;
+            letter-spacing: -0.5px;
+        }
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: var(--text-black);
+            border: 2px solid var(--text-black);
+            margin-bottom: 60px;
+        }
+
+        .stat-item {
+            background: var(--bg-gray);
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .stat-item .val {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .stat-item .lbl {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 60px;
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            background: var(--text-black);
+            color: var(--bg-gray);
+            display: inline-block;
+            padding: 4px 12px;
+        }
+
+        .side-section {
+            margin-bottom: 50px;
+        }
+
+        .skill-tag {
+            display: block;
+            font-size: 18px;
+            font-weight: 700;
+            border-bottom: 3px solid var(--text-black);
+            margin-bottom: 10px;
+            padding-bottom: 2px;
+        }
+
+        .edu-item {
+            margin-bottom: 25px;
+        }
+
+        .edu-item strong {
+            display: block;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .edu-item span {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-black);
+            margin-bottom: 8px;
+        }
+
+        .prof-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.1);
+            margin-top: 6px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .prof-bar-fill {
+            height: 100%;
+            background: var(--text-black);
+        }
+
+        .status-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 2px;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        .status-tag.completed { background-color: var(--tag-completed); }
+        .status-tag.ongoing { background-color: var(--tag-ongoing); }
+
+        .quote-card {
+            background: rgba(114, 47, 55, 0.08);
+            border: 1px solid rgba(114, 47, 55, 0.2);
+            border-radius: 16px;
+            padding: 30px 24px 24px 24px;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: "“";
+            position: absolute;
+            top: -15px;
+            left: 10px;
+            font-size: 100px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            background: linear-gradient(180deg, var(--accent-wine), transparent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .quote-card p {
+            font-size: 15px;
+            font-style: italic;
+            font-weight: 600;
+            color: var(--accent-wine);
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-card .author {
+            display: block;
+            margin-top: 15px;
+            font-size: 11px;
+            font-style: normal;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            color: var(--accent-wine);
+        }
+
+        .exp-list {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .exp-card h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .exp-card .sub {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .exp-card li {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            list-style: none;
+        }
+
+        .exp-card li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 14px;
+            height: 3px;
+            background: var(--text-black);
+        }
+
+        footer {
+            margin-top: 80px;
+            border-top: 5px solid var(--text-black);
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 18px;
+        }
+
+        @media print {
+            body { background: #D3D3D3 !important; -webkit-print-color-adjust: exact; }
+            .stat-item { background: #D3D3D3 !important; }
+            .status-tag.completed { background-color: #059669 !important; }
+            .status-tag.ongoing { background-color: #d97706 !important; }
+            .summary-box .emphasis { color: #722F37 !important; }
+            .quote-card { background: rgba(114, 47, 55, 0.08) !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="title-block">
+                <h1>Sharmistha<br>Palui</h1>
+            </div>
+            <div class="meta-block">
+                CX Operations / Strategy<br>
+                Mentorship / Resolution<br>
+                Howrah, WB, India
+            </div>
+        </header>
+
+        <div class="summary-box">
+            <p>I don’t just resolve tickets — I decode patterns. As a CX Strategist, I bridge the gap between <span class="emphasis">raw data and human empathy</span>, transforming friction into fluid operational excellence.</p>
+        </div>
+
+        <div class="stats-strip">
+            <div class="stat-item">
+                <span class="val">100K+</span>
+                <span class="lbl">Interactions</span>
+            </div>
+            <div class="stat-item">
+                <span class="val">90%</span>
+                <span class="lbl">Resolution</span>
+            </div>
+            <div class="stat-item">
+                <span class="val">50%</span>
+                <span class="lbl">AHT Reduction</span>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="left-col">
+                <div class="side-section">
+                    <h2>Expertise</h2>
+                    <span class="skill-tag">CX Strategy & Ops</span>
+                    <span class="skill-tag">VoC / Pattern Analysis</span>
+                    <span class="skill-tag">Process Optimization</span>
+                    <span class="skill-tag">SLA & KPI Management</span>
+                    <span class="skill-tag">CRM & Retention Ops</span>
+                </div>
+
+                <div class="side-section">
+                    <h2>Education</h2>
+                    <div class="edu-item">
+                        <strong>MA Journalism & Mass Comm.</strong>
+                        <span>Chandigarh University</span>
+                        <div class="status-tag ongoing">Ongoing</div>
+                    </div>
+                    <div class="edu-item">
+                        <strong>CDMM Digital Marketing</strong>
+                        <span>Digital Vidya</span>
+                        <div class="status-tag completed">Completed</div>
+                    </div>
+                    <div class="edu-item">
+                        <strong>Data Analytics</strong>
+                        <span>Metvy (IIM-B Backed)</span>
+                        <div class="status-tag completed">Completed</div>
+                    </div>
+                    <div class="edu-item">
+                        <strong>BA History (Honours)</strong>
+                        <span>IGNOU</span>
+                        <div class="status-tag completed">Completed</div>
+                    </div>
+                </div>
+
+                <div class="side-section">
+                    <h2>Recognition</h2>
+                    <div class="edu-item">
+                        <strong>Best Achiever Award</strong>
+                        <span>Amazon (Q2 2023)</span>
+                    </div>
+                </div>
+
+                <div class="side-section">
+                    <h2>Languages</h2>
+                    <div class="edu-item">
+                        <strong>Bengali</strong>
+                        <span>Native</span>
+                        <div class="prof-bar-container"><div class="prof-bar-fill" style="width: 100%;"></div></div>
+                    </div>
+                    <div class="edu-item">
+                        <strong>English</strong>
+                        <span>Fluent</span>
+                        <div class="prof-bar-container"><div class="prof-bar-fill" style="width: 90%;"></div></div>
+                    </div>
+                    <div class="edu-item">
+                        <strong>Hindi</strong>
+                        <span>Intermediate</span>
+                        <div class="prof-bar-container"><div class="prof-bar-fill" style="width: 65%;"></div></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="right-col">
+                <h2>Experience</h2>
+                <div class="exp-list">
+                    <div class="exp-card">
+                        <span class="sub">Jun 2025 – Jul 2025 // Ultrahuman</span>
+                        <h3>User Experience Athlete</h3>
+                        <ul>
+                            <li>Handled 100–130 daily real-time queries on health-tech wearables, bridging product complexity with user-friendly communication.</li>
+                            <li>Adapted messaging style across diverse user profiles, from tech-savvy power users to first-time wearable owners.</li>
+                            <li>Mapped last-mile customer pain points and escalated patterns with data-backed recommendations.</li>
+                            <li>Synthesised recurring user friction into structured reports for product and marketing teams to shape onboarding content.</li>
+                        </ul>
+                    </div>
+
+                    <div class="exp-card">
+                        <span class="sub">Dec 2024 – Jan 2025 // Club Feast</span>
+                        <h3>City Operations Analyst</h3>
+                        <ul>
+                            <li>Mapped last-mile customer pain points and escalated patterns with data-backed recommendations to drive targeted retention.</li>
+                            <li>Monitored real-time delivery KPIs and coordinated with partners and logistics teams to resolve live service failures.</li>
+                            <li>Contributed to city-wide operational strategy improvements through detailed friction-signal analysis.</li>
+                        </ul>
+                    </div>
+
+                    <div class="exp-card">
+                        <span class="sub">Mar 2022 – Nov 2024 // Amazon (T4)</span>
+                        <h3>Senior Seller Support Associate</h3>
+                        <ul>
+                            <li>Analysed recurring seller pain points across 100–120 daily cases, compiling structured insight reports with root-cause breakdowns.</li>
+                            <li>Redesigned the case-handling workflow, reducing Average Handle Time (AHT) by 50%; adopted as a team-wide standard.</li>
+                            <li>Maintained a ≥90% resolution rate over 2.5 years across complex billing disputes, reinstatements, and policy escalations.</li>
+                            <li>Mentored new associates on protocols and documentation, measurably reducing team onboarding ramp time.</li>
+                            <li>Awarded "Best Achiever" (Q2 2023) for operational excellence and process innovation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="quote-card">
+                    <p>Your customer doesn't care how much you know until they know how much you care.</p>
+                    <span class="author">— Damon Richards</span>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <span>sharmisthapalui@outlook.com</span>
+            <span>linkedin.com/in/sharmistha-palui</span>
+        </footer>
+    </div>
+</body>
+</html>
